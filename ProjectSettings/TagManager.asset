@@ -10,6 +10,7 @@ TagManager:
   - Enemy
   - Exit
   - Spike
+  - Void
   layers:
   - Default
   - TransparentFX

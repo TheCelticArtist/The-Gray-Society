@@ -251,6 +251,7 @@ public class PlayerController : MonoBehaviour
     {
         if (other.CompareTag("Enemy")) Damaged(2, false, Sfx.EnemyHit);
         else if (other.CompareTag("Spike")) Damaged(1, true, Sfx.SpikeHit);
+        else if (other.CompareTag("Void")) {AudioManager.Play(Sfx.EnemyHit); Dead();}
         else if (other.CompareTag("Exit")) SceneManager.LoadScene(2);
     }
 
