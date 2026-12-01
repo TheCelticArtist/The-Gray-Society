@@ -1764,6 +1764,10 @@ PrefabInstance:
       value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 3934883294990816679, guid: 6cbe551ab1ef7284dbf815339cef2b2d, type: 3}
+      propertyPath: nextScene
+      value: 
+      objectReference: {fileID: 102900000, guid: 58b5074a8c816b3469cf1efa8ad456b4, type: 3}
+    - target: {fileID: 3934883294990816679, guid: 6cbe551ab1ef7284dbf815339cef2b2d, type: 3}
       propertyPath: MaxJumpTime
       value: 0.18
       objectReference: {fileID: 0}
@@ -1774,6 +1778,10 @@ PrefabInstance:
     - target: {fileID: 3934883294990816679, guid: 6cbe551ab1ef7284dbf815339cef2b2d, type: 3}
       propertyPath: ShootCooldown
       value: 0.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 3934883294990816679, guid: 6cbe551ab1ef7284dbf815339cef2b2d, type: 3}
+      propertyPath: nextSceneName
+      value: Level3
       objectReference: {fileID: 0}
     - target: {fileID: 3934883294990816679, guid: 6cbe551ab1ef7284dbf815339cef2b2d, type: 3}
       propertyPath: FullHeartSprite

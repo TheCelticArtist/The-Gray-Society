@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -50,7 +51,10 @@ public class PlayerController : MonoBehaviour
     [SerializeField] Transform groundCheck;
     [SerializeField] float groundCheckRadius = 0.2f;
     [SerializeField] LayerMask groundLayer;
-
+    [SerializeField] string nextSceneName;
+    #if UNITY_EDITOR
+    [SerializeField] SceneAsset nextScene;
+    #endif
     public bool isDamaged;
     public bool isDead;
 
@@ -252,7 +256,15 @@ public class PlayerController : MonoBehaviour
         if (other.CompareTag("Enemy")) Damaged(2, false, Sfx.EnemyHit);
         else if (other.CompareTag("Spike")) Damaged(1, true, Sfx.SpikeHit);
         else if (other.CompareTag("Void")) {AudioManager.Play(Sfx.EnemyHit); Dead();}
-        else if (other.CompareTag("Exit")) SceneManager.LoadScene(2);
+        else if (other.CompareTag("Exit"))
+        {
+            if (string.IsNullOrEmpty(nextSceneName))
+            {
+                Debug.LogWarning("Exit: nessuna scena assegnata", this);
+                return;
+            }
+            SceneManager.LoadScene(nextSceneName);
+        }
     }
 
     public void Damaged(int damage, bool ignoreInvincibility, Sfx hitSound)
@@ -306,5 +318,11 @@ public class PlayerController : MonoBehaviour
         if (groundCheck == null) return;
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(groundCheck.position, groundCheckRadius);
+    }
+
+    void OnValidate()
+    {
+        if (nextScene != null)
+            nextSceneName = nextScene.name;
     }
 }
