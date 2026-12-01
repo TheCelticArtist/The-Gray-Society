@@ -3437,6 +3437,14 @@ PrefabInstance:
       propertyPath: selectedSlotColor.r
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 7969710009102984898, guid: 7be69a431c32be3428ac37e016edff97, type: 3}
+      propertyPath: pickupsByLevel.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 7969710009102984898, guid: 7be69a431c32be3428ac37e016edff97, type: 3}
+      propertyPath: 'pickupsByLevel.Array.data[0]'
+      value: 
+      objectReference: {fileID: 4376092449628929637, guid: ae81b382c4c1539499450891497aac9b, type: 3}
     - target: {fileID: 8188352304180771515, guid: 7be69a431c32be3428ac37e016edff97, type: 3}
       propertyPath: m_Name
       value: InventoryCanvas

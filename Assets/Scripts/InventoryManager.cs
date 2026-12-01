@@ -18,6 +18,11 @@ public class InventoryManager : MonoBehaviour
     [Tooltip("Build index of the main menu: loading it clears the inventory")]
     [SerializeField] int menuSceneIndex = 0;
 
+    [Header("Editor Testing")]
+    [Tooltip("Weapon pickup PREFABS in level order: element 0 = level 1 weapon, element 1 = level 2, ... " +
+             "Used only in the editor, to preload the weapons you would already own when you start a level directly.")]
+    [SerializeField] WeaponPickup[] pickupsByLevel;
+
     WeaponData[] weapons;
     Image[] slotFrames;
     int currentSlot = -1;
@@ -41,6 +46,8 @@ public class InventoryManager : MonoBehaviour
     void Awake()
     {
         if (Instance != null && Instance != this) { Destroy(gameObject); return; }
+
+        bool firstInstance = Instance == null;
         Instance = this;
         DontDestroyOnLoad(gameObject);
         SceneManager.sceneLoaded += OnSceneLoaded;
@@ -58,6 +65,8 @@ public class InventoryManager : MonoBehaviour
             if (frame != null) frame.TryGetComponent(out slotFrames[i]);
         }
         UpdateHighlight();
+
+        if (firstInstance && Application.isEditor) PreloadForTest();
     }
 
     void OnDestroy()
@@ -79,6 +88,25 @@ public class InventoryManager : MonoBehaviour
             canvas.worldCamera = Camera.main;
     }
 
+    void PreloadForTest()
+    {
+        int levelIndex = SceneManager.GetActiveScene().buildIndex;
+        if (levelIndex == menuSceneIndex) return;
+
+        int owned = levelIndex - 1; 
+        if (owned <= 0) return;
+
+        for (int i = 0; i < owned && i < weapons.Length; i++)
+        {
+            if (pickupsByLevel == null || i >= pickupsByLevel.Length) break;
+
+            WeaponPickup pickup = pickupsByLevel[i];
+            if (pickup == null) continue;
+
+            AddWeapon(pickup.SlotNumber, pickup.InventoryIcon, pickup.BuildWeaponData());
+        }
+    }
+
     public bool HasWeaponInSlot(int slotNumber)
     {
         int i = slotNumber - 1;
@@ -95,7 +123,7 @@ public class InventoryManager : MonoBehaviour
         if (slot != null)
         {
             if (icon != null) slot.sprite = icon;
-            
+
             slot.gameObject.SetActive(true);
             slot.transform.SetAsLastSibling();
             slot.color = Color.white;
@@ -129,7 +157,7 @@ public class InventoryManager : MonoBehaviour
             Image slot = weaponSlots[i];
             if (slot != null) slot.enabled = false;
         }
-        
+
         currentSlot = -1;
         for (int i = weapons.Length - 1; i >= 0; i--)
             if (weapons[i] != null) { currentSlot = i; break; }

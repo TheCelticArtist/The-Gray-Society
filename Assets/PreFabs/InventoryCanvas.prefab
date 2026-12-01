@@ -944,4 +944,11 @@ MonoBehaviour:
   - {fileID: 611821802851891766}
   - {fileID: 7013930361409910309}
   - {fileID: 3848910109797580750}
+  selectedSlotColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  normalSlotColor: {r: 1, g: 1, b: 1, a: 1}
   menuSceneIndex: 0
+  pickupsByLevel:
+  - {fileID: 4376092449628929637, guid: ae81b382c4c1539499450891497aac9b, type: 3}
+  - {fileID: 2750314376423662427, guid: 1639494d38e57dd4c92b2fa97d32031f, type: 3}
+  - {fileID: 0}
+  - {fileID: 0}

@@ -28,7 +28,7 @@ Transform:
   m_GameObject: {fileID: 3139853509668570784}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -16.3, y: -1.32, z: 0}
+  m_LocalPosition: {x: -16.3, y: -0.61, z: 0}
   m_LocalScale: {x: 11.4, y: 9.212999, z: 7.645928}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -83,7 +83,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: c9d6245bdfa2d9b4f863b509c0efb145, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 784682d8c59d650418686836c8942e31, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -153,12 +153,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeaponPickup
   slotNumber: 2
-  inventoryIcon: {fileID: 21300000, guid: c9d6245bdfa2d9b4f863b509c0efb145, type: 3}
-  bulletSprite: {fileID: 4455684286260685395, guid: c1f9f13715777604db73c44aeaad4cc1, type: 3}
+  inventoryIcon: {fileID: 21300000, guid: 784682d8c59d650418686836c8942e31, type: 3}
+  bulletSprite: {fileID: 7782852688984197576, guid: bbb2b7e2f0acd3a48a0e7f5d6d6fbdf6, type: 3}
   bulletAnimation:
-  - {fileID: 4455684286260685395, guid: c1f9f13715777604db73c44aeaad4cc1, type: 3}
-  - {fileID: -1036445439, guid: c1f9f13715777604db73c44aeaad4cc1, type: 3}
-  bulletFrameRate: 12
+  - {fileID: 7782852688984197576, guid: bbb2b7e2f0acd3a48a0e7f5d6d6fbdf6, type: 3}
+  - {fileID: -1665435873, guid: bbb2b7e2f0acd3a48a0e7f5d6d6fbdf6, type: 3}
+  bulletFrameRate: 4
   bulletColor: {r: 1, g: 1, b: 1, a: 1}
   damage: 2
-  platformEffect: 1
+  platformEffect: 2
