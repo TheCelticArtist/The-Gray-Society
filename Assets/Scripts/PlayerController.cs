@@ -21,6 +21,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] float Speed;
     [SerializeField] float JumpForce;
     [SerializeField] float MaxJumpTime;
+    [SerializeField] bool autoWalkRight;
 
     [Header("Health")]
     [SerializeField] int MaxHealth;
@@ -113,12 +114,21 @@ public class PlayerController : MonoBehaviour
 
         isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundFilter, groundHits) > 0;
 
-        float x = move != null ? move.ReadValue<Vector2>().x : 0f;
-        float h = Mathf.Abs(x) > 0.2f ? Mathf.Sign(x) : 0f;
-        if (h != 0)
+        float h;
+        if (autoWalkRight)
         {
-            Face(h > 0);
-            TutorialManager.Notify(TutorialAction.Move);
+            h = 1f;
+            Face(true);
+        }
+        else
+        {
+            float x = move != null ? move.ReadValue<Vector2>().x : 0f;
+            h = Mathf.Abs(x) > 0.2f ? Mathf.Sign(x) : 0f;
+            if (h != 0)
+            {
+                Face(h > 0);
+                TutorialManager.Notify(TutorialAction.Move);
+            }
         }
 
         Vector2 platformVelocity = GroundPlatformVelocity();

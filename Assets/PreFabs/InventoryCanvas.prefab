@@ -950,5 +950,5 @@ MonoBehaviour:
   pickupsByLevel:
   - {fileID: 4376092449628929637, guid: ae81b382c4c1539499450891497aac9b, type: 3}
   - {fileID: 2750314376423662427, guid: 1639494d38e57dd4c92b2fa97d32031f, type: 3}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 2091573278644096928, guid: 3bfb97c0a9a606b43a9bf797340ceb16, type: 3}
+  - {fileID: 3835506831278789311, guid: 81b6bfbb80295994b9f68b03b03fd4da, type: 3}
