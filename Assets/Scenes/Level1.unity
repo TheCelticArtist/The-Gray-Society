@@ -1510,7 +1510,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 3e3c9230e2667134fa5e4b7bac227822, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 0bd444b0a1745d94fadd0d6a6ae6b693, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1789,9 +1789,21 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 2445150054973971077, guid: ee5cad74d6ff2d144a5664ccf0c853a9, type: 3}
+      propertyPath: m_Size.x
+      value: 0.32
+      objectReference: {fileID: 0}
+    - target: {fileID: 2445150054973971077, guid: ee5cad74d6ff2d144a5664ccf0c853a9, type: 3}
+      propertyPath: m_Size.y
+      value: 0.32
+      objectReference: {fileID: 0}
+    - target: {fileID: 2445150054973971077, guid: ee5cad74d6ff2d144a5664ccf0c853a9, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: 1d215b667a2f131469c83c67185e57fb, type: 3}
+      objectReference: {fileID: -9118706651218479546, guid: 1d215b667a2f131469c83c67185e57fb, type: 3}
+    - target: {fileID: 2445150054973971077, guid: ee5cad74d6ff2d144a5664ccf0c853a9, type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6501781271825829373, guid: ee5cad74d6ff2d144a5664ccf0c853a9, type: 3}
       propertyPath: m_Size.x
       value: 0.33
@@ -1799,6 +1811,14 @@ PrefabInstance:
     - target: {fileID: 6501781271825829373, guid: ee5cad74d6ff2d144a5664ccf0c853a9, type: 3}
       propertyPath: m_Size.y
       value: 0.325
+      objectReference: {fileID: 0}
+    - target: {fileID: 6501781271825829373, guid: ee5cad74d6ff2d144a5664ccf0c853a9, type: 3}
+      propertyPath: m_SpriteTilingProperty.newSize.x
+      value: 0.32
+      objectReference: {fileID: 0}
+    - target: {fileID: 6501781271825829373, guid: ee5cad74d6ff2d144a5664ccf0c853a9, type: 3}
+      propertyPath: m_SpriteTilingProperty.newSize.y
+      value: 0.32
       objectReference: {fileID: 0}
     - target: {fileID: 6501781271825829373, guid: ee5cad74d6ff2d144a5664ccf0c853a9, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.x
@@ -1871,7 +1891,35 @@ PrefabInstance:
     - target: {fileID: 8629908400586751994, guid: ee5cad74d6ff2d144a5664ccf0c853a9, type: 3}
       propertyPath: deadSprite
       value: 
-      objectReference: {fileID: 21300000, guid: 047cfea47caceb64da18215400c9ef3f, type: 3}
+      objectReference: {fileID: -19312726, guid: 1d215b667a2f131469c83c67185e57fb, type: 3}
+    - target: {fileID: 8629908400586751994, guid: ee5cad74d6ff2d144a5664ccf0c853a9, type: 3}
+      propertyPath: deadAnimation.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8629908400586751994, guid: ee5cad74d6ff2d144a5664ccf0c853a9, type: 3}
+      propertyPath: deathByWeapon.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8629908400586751994, guid: ee5cad74d6ff2d144a5664ccf0c853a9, type: 3}
+      propertyPath: aliveAnimation.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8629908400586751994, guid: ee5cad74d6ff2d144a5664ccf0c853a9, type: 3}
+      propertyPath: 'deadAnimation.Array.data[0]'
+      value: 
+      objectReference: {fileID: -19312726, guid: 1d215b667a2f131469c83c67185e57fb, type: 3}
+    - target: {fileID: 8629908400586751994, guid: ee5cad74d6ff2d144a5664ccf0c853a9, type: 3}
+      propertyPath: 'aliveAnimation.Array.data[0]'
+      value: 
+      objectReference: {fileID: -9118706651218479546, guid: 1d215b667a2f131469c83c67185e57fb, type: 3}
+    - target: {fileID: 8629908400586751994, guid: ee5cad74d6ff2d144a5664ccf0c853a9, type: 3}
+      propertyPath: 'aliveAnimation.Array.data[1]'
+      value: 
+      objectReference: {fileID: -1562298454, guid: 1d215b667a2f131469c83c67185e57fb, type: 3}
+    - target: {fileID: 8629908400586751994, guid: ee5cad74d6ff2d144a5664ccf0c853a9, type: 3}
+      propertyPath: deathByWeapon.Array.data[0].deadSprite
+      value: 
+      objectReference: {fileID: -19312726, guid: 1d215b667a2f131469c83c67185e57fb, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

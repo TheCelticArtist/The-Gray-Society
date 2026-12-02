@@ -1277,6 +1277,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 320757494869641109, guid: 04f2fec845d7b3f458f83e8e1407a1f7, type: 3}
+      propertyPath: extendedSprite
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 320757494869641109, guid: 04f2fec845d7b3f458f83e8e1407a1f7, type: 3}
       propertyPath: extendMultiplier
       value: 3
       objectReference: {fileID: 0}
@@ -2065,7 +2069,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7452253102678341725, guid: ae81b382c4c1539499450891497aac9b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -10.51
+      value: 2.99
       objectReference: {fileID: 0}
     - target: {fileID: 7452253102678341725, guid: ae81b382c4c1539499450891497aac9b, type: 3}
       propertyPath: m_LocalPosition.z

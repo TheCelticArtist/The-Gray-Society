@@ -26,19 +26,11 @@ public class WeaponPickup : MonoBehaviour
     bool pickedUp;
 
     public int SlotNumber => slotNumber;
-
-    public Sprite InventoryIcon
-    {
-        get
-        {
-            if (inventoryIcon != null) return inventoryIcon;
-            SpriteRenderer sr = GetComponent<SpriteRenderer>();
-            return sr != null ? sr.sprite : null;
-        }
-    }
+    public Sprite InventoryIcon => inventoryIcon != null ? inventoryIcon : GetComponent<SpriteRenderer>().sprite;
 
     public WeaponData BuildWeaponData() => new WeaponData
     {
+        slot = slotNumber,
         bulletSprite = bulletSprite,
         bulletFrames = bulletAnimation,
         bulletFrameRate = bulletFrameRate,
@@ -61,7 +53,7 @@ public class WeaponPickup : MonoBehaviour
         if (pickedUp || other.GetComponentInParent<PlayerController>() == null || InventoryManager.Instance == null) return;
         pickedUp = true;
 
-        InventoryManager.Instance.AddWeapon(SlotNumber, InventoryIcon, BuildWeaponData());
+        InventoryManager.Instance.AddWeapon(slotNumber, InventoryIcon, BuildWeaponData());
 
         AudioManager.Play(Sfx.Pickup);
         Destroy(gameObject);

@@ -4,9 +4,8 @@ using UnityEngine;
 
 public class Platform : MonoBehaviour
 {
-    public enum ExtendSide { Both, Left, Right }
-
     const float ExtendGap = 0.01f;
+    const float CastSlice = 0.02f;
 
     [Tooltip("The solid collider. If empty, the BoxCollider2D without 'Is Trigger' is used")]
     [SerializeField] BoxCollider2D solidCollider;
@@ -25,13 +24,11 @@ public class Platform : MonoBehaviour
     [Tooltip("Sprite shown after the Activate effect (empty = keep the current sprite)")]
     [SerializeField] Sprite activeSprite;
 
-    [Header("Extend Horizontal")]
+    [Header("Extend (toward the platform's own left)")]
     [Tooltip("Sprite shown after the Extend effect (empty = keep the current sprite)")]
     [SerializeField] Sprite extendedSprite;
-    [Tooltip("Width multiplier (2 = twice as wide). The platform stops earlier if another platform is in the way")]
+    [Tooltip("Length multiplier (2 = twice as long). The platform grows along its own length toward its left end, also when rotated; the right end stays still. It stops earlier if another platform is in the way")]
     [SerializeField, Min(1f)] float extendMultiplier = 2f;
-    [Tooltip("Which side grows: both, only left or only right")]
-    [SerializeField] ExtendSide extendSide = ExtendSide.Both;
     [Tooltip("Seconds the extension takes (0 = instant)")]
     [SerializeField, Min(0f)] float extendDuration = 0.3f;
     [Tooltip("Besides other platforms, the extension also stops at solid colliders on these layers (e.g. level ground or walls). Nothing = only other platforms")]
@@ -54,7 +51,6 @@ public class Platform : MonoBehaviour
     Vector2 baseSpriteSize;
     readonly List<RaycastHit2D> castHits = new List<RaycastHit2D>();
 
-    // movimento
     Rigidbody2D body;
     Vector2 moveOrigin, lastPosition;
     float moveTimer;
@@ -112,35 +108,49 @@ public class Platform : MonoBehaviour
         if (sprite != null && spriteRenderer != null) spriteRenderer.sprite = sprite;
     }
 
-    void WantedGrowth(float width, out float left, out float right)
+    float WantedGrowth(float length) => length * (extendMultiplier - 1f);
+
+    static float AxisAngle(Vector2 leftDir) => Mathf.Atan2(-leftDir.y, -leftDir.x) * Mathf.Rad2Deg;
+
+    static Vector3 RightEdge(SpriteRenderer sr)
     {
-        float extra = width * (extendMultiplier - 1f);
-        left = extendSide == ExtendSide.Right ? 0f : extendSide == ExtendSide.Both ? extra * 0.5f : extra;
-        right = extendSide == ExtendSide.Left ? 0f : extendSide == ExtendSide.Both ? extra * 0.5f : extra;
+        Bounds lb = sr.localBounds;
+        return sr.transform.TransformPoint(new Vector3(lb.max.x, lb.center.y, lb.center.z));
+    }
+
+    static void Measure(SpriteRenderer sr, out Vector3 rightEdge, out Vector2 leftDir, out float length, out float thickness)
+    {
+        Bounds lb = sr.localBounds;
+        rightEdge = RightEdge(sr);
+        Vector2 span = sr.transform.TransformPoint(new Vector3(lb.min.x, lb.center.y, lb.center.z)) - rightEdge;
+        length = span.magnitude;
+        leftDir = length > 0f ? span / length : Vector2.left;
+        thickness = sr.transform.TransformVector(new Vector3(0f, lb.size.y, 0f)).magnitude;
     }
 
     void TryExtend()
     {
         if (spriteRenderer == null) return;
 
-        Bounds start = spriteRenderer.bounds;
-        WantedGrowth(start.size.x, out float wantLeft, out float wantRight);
+        Measure(spriteRenderer, out Vector3 rightEdge, out Vector2 leftDir, out float length, out float thickness);
+        if (length <= 0f) return;
 
-        float left = FreeSpace(start, Vector2.left, wantLeft);
-        float right = FreeSpace(start, Vector2.right, wantRight);
-        if (left + right < ExtendGap) return;
+        float growth = FreeSpace(rightEdge, leftDir, length, thickness, WantedGrowth(length));
+        if (growth < ExtendGap) return;
 
         isExtended = true;
         SetSprite(extendedSprite);
-        StartCoroutine(Extend(start.min.x, start.size.x, left, right));
+        StartCoroutine(Extend(rightEdge, length, growth));
     }
 
-    float FreeSpace(Bounds bounds, Vector2 direction, float wanted)
+    float FreeSpace(Vector3 rightEdge, Vector2 leftDir, float length, float thickness, float wanted)
     {
         if (wanted <= 0f) return 0f;
 
-        Vector2 size = new Vector2(bounds.size.x, bounds.size.y * 0.9f);
-        Physics2D.BoxCast(bounds.center, size, 0f, direction, new ContactFilter2D().NoFilter(), castHits, wanted);
+        float slice = Mathf.Min(CastSlice, length);
+        Vector2 origin = (Vector2)rightEdge + leftDir * (length - slice * 0.5f);
+        Vector2 size = new Vector2(slice, thickness * 0.9f);
+        Physics2D.BoxCast(origin, size, AxisAngle(leftDir), leftDir, new ContactFilter2D().NoFilter(), castHits, wanted);
 
         float free = wanted;
         foreach (RaycastHit2D hit in castHits)
@@ -156,21 +166,21 @@ public class Platform : MonoBehaviour
         return !other.isTrigger && (extraBlockingLayers.value & (1 << other.gameObject.layer)) != 0;
     }
 
-    IEnumerator Extend(float startLeft, float startWidth, float left, float right)
+    IEnumerator Extend(Vector3 rightEdge, float length, float growth)
     {
         float t = 0f;
         while (t < extendDuration)
         {
             t += Time.deltaTime;
-            ApplyExtension(startLeft, startWidth, left, right, Mathf.Clamp01(t / extendDuration));
+            ApplyExtension(rightEdge, length, growth, Mathf.Clamp01(t / extendDuration));
             yield return null;
         }
-        ApplyExtension(startLeft, startWidth, left, right, 1f);
+        ApplyExtension(rightEdge, length, growth, 1f);
     }
 
-    void ApplyExtension(float startLeft, float startWidth, float left, float right, float progress)
+    void ApplyExtension(Vector3 rightEdge, float length, float growth, float progress)
     {
-        float factor = (startWidth + (left + right) * progress) / startWidth;
+        float factor = (length + growth * progress) / length;
 
         if (spriteRenderer.drawMode != SpriteDrawMode.Simple)
         {
@@ -187,8 +197,9 @@ public class Platform : MonoBehaviour
             transform.localScale = new Vector3(baseScale.x * factor, baseScale.y, baseScale.z);
         }
 
-        float shift = (startLeft - left * progress) - spriteRenderer.bounds.min.x;
-        if (shift != 0f) transform.position += new Vector3(shift, 0f, 0f);
+        Vector3 shift = rightEdge - RightEdge(spriteRenderer);
+        shift.z = 0f;
+        transform.position += shift;
     }
 
     void StartMoving()
@@ -220,11 +231,12 @@ public class Platform : MonoBehaviour
         SpriteRenderer sr = spriteRenderer != null ? spriteRenderer : GetComponentInChildren<SpriteRenderer>();
         if (canBeExtended && !isExtended && sr != null && extendMultiplier > 1f)
         {
-            Bounds b = sr.bounds;
-            WantedGrowth(b.size.x, out float left, out float right);
+            Measure(sr, out Vector3 rightEdge, out Vector2 leftDir, out float length, out float thickness);
+            float total = length + WantedGrowth(length);
             Gizmos.color = Color.cyan;
-            Gizmos.DrawWireCube(new Vector3(b.center.x + (right - left) * 0.5f, b.center.y, b.center.z),
-                                new Vector3(b.size.x + left + right, b.size.y, 0f));
+            Gizmos.matrix = Matrix4x4.TRS(rightEdge + (Vector3)(leftDir * total * 0.5f), Quaternion.Euler(0f, 0f, AxisAngle(leftDir)), Vector3.one);
+            Gizmos.DrawWireCube(Vector3.zero, new Vector3(total, thickness, 0f));
+            Gizmos.matrix = Matrix4x4.identity;
         }
 
         if (canBeMoved && moveOffset != Vector2.zero)

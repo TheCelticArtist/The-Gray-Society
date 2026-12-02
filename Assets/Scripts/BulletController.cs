@@ -14,6 +14,7 @@ public class BulletController : MonoBehaviour
     public Vector2 Direction = Vector2.right;
 
     int damage = 1;
+    int weaponSlot;
     PlatformEffect platformEffect = PlatformEffect.None;
     bool hasHit;
 
@@ -46,6 +47,7 @@ public class BulletController : MonoBehaviour
     {
         if (weapon == null) return;
         damage = weapon.damage;
+        weaponSlot = weapon.slot;
         platformEffect = weapon.platformEffect;
 
         spriteRenderer = GetComponentInChildren<SpriteRenderer>();
@@ -81,7 +83,7 @@ public class BulletController : MonoBehaviour
         else if (enemy != null)
         {
             if (enemy.IsDead) return;
-            enemy.TakeDamage(damage);
+            enemy.TakeDamage(damage, weaponSlot);
         }
         else if (!other.CompareTag("Enemy") && !other.CompareTag("Ground")) return;
 
