@@ -1,5 +1,7 @@
 using System.Collections.Generic;
+#if UNITY_EDITOR
 using UnityEditor;
+#endif
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -53,9 +55,9 @@ public class PlayerController : MonoBehaviour
     [SerializeField] float groundCheckRadius = 0.2f;
     [SerializeField] LayerMask groundLayer;
     [SerializeField] string nextSceneName;
-    #if UNITY_EDITOR
+#if UNITY_EDITOR
     [SerializeField] SceneAsset nextScene;
-    #endif
+#endif
     public bool isDamaged;
     public bool isDead;
 
@@ -265,12 +267,12 @@ public class PlayerController : MonoBehaviour
     {
         if (other.CompareTag("Enemy")) Damaged(2, false, Sfx.EnemyHit);
         else if (other.CompareTag("Spike")) Damaged(1, true, Sfx.SpikeHit);
-        else if (other.CompareTag("Void")) {AudioManager.Play(Sfx.EnemyHit); Dead();}
+        else if (other.CompareTag("Void")) { AudioManager.Play(Sfx.EnemyHit); Dead(); }
         else if (other.CompareTag("Exit"))
         {
             if (string.IsNullOrEmpty(nextSceneName))
             {
-                Debug.LogWarning("Exit: nessuna scena assegnata", this);
+                Debug.LogWarning("Exit: no next scene assigned on the Player", this);
                 return;
             }
             SceneManager.LoadScene(nextSceneName);
@@ -330,9 +332,11 @@ public class PlayerController : MonoBehaviour
         Gizmos.DrawWireSphere(groundCheck.position, groundCheckRadius);
     }
 
+#if UNITY_EDITOR
     void OnValidate()
     {
         if (nextScene != null)
             nextSceneName = nextScene.name;
     }
+#endif
 }

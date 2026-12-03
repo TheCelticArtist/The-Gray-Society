@@ -191,6 +191,50 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: WalkingEnemy_3
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 88860b7b5c92d1c43b8ffe33c21fe3ca
+      internalID: 778493982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WalkingEnemy_4
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b35ea359a9b9ad245bd26bd70b75cf69
+      internalID: 234761012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -210,6 +254,8 @@ TextureImporter:
       WalkingEnemy_0: -9118706651218479546
       WalkingEnemy_1: -1562298454
       WalkingEnemy_2: -19312726
+      WalkingEnemy_3: 778493982
+      WalkingEnemy_4: 234761012
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

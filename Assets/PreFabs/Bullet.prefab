@@ -154,7 +154,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BulletController
   Speed: 30
-  Lifetime: 1
+  Lifetime: 0.6
   rotateWithDirection: 1
   spriteAngleOffset: 0
   Direction: {x: 1, y: 0}

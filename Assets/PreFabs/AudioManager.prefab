@@ -55,8 +55,12 @@ MonoBehaviour:
   - parameter: SFXVolume
     defaultVolume: 0.263
   musicByScene:
-  - {fileID: 0}
+  - {fileID: 8300000, guid: 43a625eff0ce4cc4bb50231118bb11b2, type: 3}
   - {fileID: 8300000, guid: ad01a5fc4a78f62498199a75f715ce24, type: 3}
+  - {fileID: 8300000, guid: ad01a5fc4a78f62498199a75f715ce24, type: 3}
+  - {fileID: 8300000, guid: ad01a5fc4a78f62498199a75f715ce24, type: 3}
+  - {fileID: 8300000, guid: ad01a5fc4a78f62498199a75f715ce24, type: 3}
+  - {fileID: 8300000, guid: 7859240aef6b0564b9a20d6fa4ab5de2, type: 3}
   - {fileID: 8300000, guid: ad01a5fc4a78f62498199a75f715ce24, type: 3}
   buttonClick: {fileID: 8300000, guid: 4ad941d6e8333d6429bfa0f15c8145b8, type: 3}
   buttonHover: {fileID: 8300000, guid: f8a6062104a2aad4c855bc413a926c9b, type: 3}

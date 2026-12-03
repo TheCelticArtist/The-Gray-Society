@@ -18,14 +18,32 @@ public class TutorialStep
     public TutorialAction action;
 }
 
+[System.Serializable]
+public class WeaponTutorial
+{
+    [Tooltip("The message appears when this weapon is picked up: 1 = weapon 1, 2 = weapon 2, ...")]
+    [Min(1)] public int weaponSlot = 1;
+    [Tooltip("Text shown on screen. It disappears when the player shoots with this weapon. Use {ActionName} to show the current key, e.g. {Weapon2}")]
+    [TextArea(1, 3)] public string message;
+}
+
 public class TutorialManager : MonoBehaviour
 {
     const int MenuSceneIndex = 0;
+    const int MaxWeaponSlots = 9;
+
+    class Entry
+    {
+        public string message;
+        public System.Func<bool> isAvailable, isDone;
+    }
 
     [Tooltip("If empty, the TextMeshPro on this object is used")]
     [SerializeField] TextMeshProUGUI tutorialText;
-    [Tooltip("Steps available from the start are shown in this order. A step that becomes available later (e.g. Shoot after picking up a weapon) is shown first, then the interrupted one comes back")]
+    [Tooltip("Basic steps, shown only in the first level played. Steps available from the start are shown in this order. A step that becomes available later (e.g. Shoot after picking up a weapon) is shown first, then the interrupted one comes back")]
     [SerializeField] TutorialStep[] steps;
+    [Tooltip("One message per weapon, shown when that weapon is picked up, in any level. Weapons collected in previous levels don't show it again")]
+    [SerializeField] WeaponTutorial[] weaponTutorials;
 
     [Header("Timing")]
     [Tooltip("Fade in / fade out duration in seconds")]
@@ -34,31 +52,59 @@ public class TutorialManager : MonoBehaviour
     [SerializeField] float delayBetween = 0.5f;
 
     static readonly Regex KeyToken = new Regex(@"\{([\w/]+)(?::(\w+))?\}");
-    
-    static readonly HashSet<TutorialAction> completed = new HashSet<TutorialAction>();
 
-    readonly List<TutorialStep> pending = new List<TutorialStep>();
-    readonly HashSet<TutorialStep> unlocked = new HashSet<TutorialStep>();
+    static readonly HashSet<TutorialAction> completed = new HashSet<TutorialAction>();
+    static readonly HashSet<int> usedWeapons = new HashSet<int>();
+    static int lastLevel = -1;
+
+    readonly List<Entry> entries = new List<Entry>();
+    readonly List<Entry> pending = new List<Entry>();
+    readonly HashSet<Entry> unlocked = new HashSet<Entry>();
 
     public static void Notify(TutorialAction action) => completed.Add(action);
+    public static void NotifyWeaponUsed(int weaponSlot) => usedWeapons.Add(weaponSlot);
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetProgress()
     {
-        completed.Clear();
-        SceneManager.sceneLoaded -= ClearOnMenu;
-        SceneManager.sceneLoaded += ClearOnMenu;
+        ClearProgress();
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+        SceneManager.sceneLoaded += OnSceneLoaded;
     }
 
-    static void ClearOnMenu(Scene scene, LoadSceneMode mode)
+    static void ClearProgress()
     {
-        if (scene.buildIndex == MenuSceneIndex) completed.Clear();
+        completed.Clear();
+        usedWeapons.Clear();
+        lastLevel = -1;
+    }
+
+    static void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        if (scene.buildIndex == MenuSceneIndex)
+        {
+            ClearProgress();
+            return;
+        }
+
+        if (lastLevel != -1 && scene.buildIndex != lastLevel)
+        {
+            completed.UnionWith((TutorialAction[])System.Enum.GetValues(typeof(TutorialAction)));
+            for (int slot = 1; slot <= MaxWeaponSlots; slot++)
+                if (HasWeapon(slot)) usedWeapons.Add(slot);
+        }
+        lastLevel = scene.buildIndex;
     }
 
     void Start()
     {
         if (tutorialText == null) tutorialText = GetComponent<TextMeshProUGUI>();
         if (tutorialText == null) return;
+
+        foreach (TutorialStep step in steps)
+            entries.Add(new Entry { message = step.message, isAvailable = () => IsAvailable(step.action), isDone = () => completed.Contains(step.action) });
+        foreach (WeaponTutorial weapon in weaponTutorials)
+            entries.Add(new Entry { message = weapon.message, isAvailable = () => HasWeapon(weapon.weaponSlot), isDone = () => usedWeapons.Contains(weapon.weaponSlot) });
 
         tutorialText.alpha = 0f;
         StartCoroutine(Run());
@@ -67,19 +113,19 @@ public class TutorialManager : MonoBehaviour
     IEnumerator Run()
     {
         bool firstCheck = true;
-        TutorialStep shown = null;
+        Entry shown = null;
 
         while (true)
         {
             UpdatePending(firstCheck);
             firstCheck = false;
-            TutorialStep next = pending.Count > 0 ? pending[0] : null;
+            Entry next = pending.Count > 0 ? pending[0] : null;
 
             if (next != shown)
             {
                 if (shown != null)
                 {
-                    bool wasCompleted = completed.Contains(shown.action);
+                    bool wasCompleted = shown.isDone();
                     yield return Fade(0f);
                     if (wasCompleted) yield return new WaitForSecondsRealtime(delayBetween);
                 }
@@ -94,7 +140,7 @@ public class TutorialManager : MonoBehaviour
             }
 
             if (shown != null) tutorialText.text = FormatMessage(shown.message);
-            else if (steps.All(step => completed.Contains(step.action))) yield break;
+            else if (entries.All(entry => entry.isDone())) yield break;
 
             yield return null;
         }
@@ -102,17 +148,19 @@ public class TutorialManager : MonoBehaviour
 
     void UpdatePending(bool firstCheck)
     {
-        pending.RemoveAll(step => completed.Contains(step.action));
+        pending.RemoveAll(entry => entry.isDone());
 
-        List<TutorialStep> newSteps = steps
-            .Where(step => !unlocked.Contains(step) && !completed.Contains(step.action) && IsAvailable(step.action))
+        List<Entry> newEntries = entries
+            .Where(entry => !unlocked.Contains(entry) && !entry.isDone() && entry.isAvailable())
             .ToList();
-        if (newSteps.Count == 0) return;
+        if (newEntries.Count == 0) return;
 
-        unlocked.UnionWith(newSteps);
-        if (firstCheck) pending.AddRange(newSteps);
-        else pending.InsertRange(0, newSteps);
+        unlocked.UnionWith(newEntries);
+        if (firstCheck) pending.AddRange(newEntries);
+        else pending.InsertRange(0, newEntries);
     }
+
+    static bool HasWeapon(int weaponSlot) => InventoryManager.Instance != null && InventoryManager.Instance.HasWeaponInSlot(weaponSlot);
 
     static bool IsAvailable(TutorialAction action)
     {

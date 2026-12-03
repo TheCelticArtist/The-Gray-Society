@@ -48,6 +48,7 @@ public class BulletController : MonoBehaviour
         if (weapon == null) return;
         damage = weapon.damage;
         weaponSlot = weapon.slot;
+        TutorialManager.NotifyWeaponUsed(weaponSlot);
         platformEffect = weapon.platformEffect;
 
         spriteRenderer = GetComponentInChildren<SpriteRenderer>();
