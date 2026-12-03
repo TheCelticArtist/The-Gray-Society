@@ -79,6 +79,7 @@ public class InventoryManager : MonoBehaviour
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         if (scene.buildIndex == menuSceneIndex) Destroy(gameObject);
+        if (scene.buildIndex == 5) Destroy(gameObject);
         else AssignCamera();
     }
 
