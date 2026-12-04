@@ -168,12 +168,12 @@ TextureImporter:
       name: JumpingEnemySheet_0
       rect:
         serializedVersion: 2
-        x: 2
-        y: 95
-        width: 28
-        height: 28
+        x: 0
+        y: 96
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -190,12 +190,12 @@ TextureImporter:
       name: JumpingEnemySheet_1
       rect:
         serializedVersion: 2
-        x: 35
-        y: 95
-        width: 26
-        height: 30
+        x: 32
+        y: 96
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -212,12 +212,12 @@ TextureImporter:
       name: JumpingEnemySheet_2
       rect:
         serializedVersion: 2
-        x: 65
-        y: 95
-        width: 30
-        height: 26
+        x: 64
+        y: 96
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -234,12 +234,12 @@ TextureImporter:
       name: JumpingEnemySheet_3
       rect:
         serializedVersion: 2
-        x: 100
-        y: 63
-        width: 24
+        x: 0
+        y: 64
+        width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -256,12 +256,12 @@ TextureImporter:
       name: JumpingEnemySheet_4
       rect:
         serializedVersion: 2
-        x: 1
-        y: 63
-        width: 30
-        height: 26
+        x: 32
+        y: 64
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -278,12 +278,12 @@ TextureImporter:
       name: JumpingEnemySheet_5
       rect:
         serializedVersion: 2
-        x: 34
-        y: 63
-        width: 28
-        height: 28
+        x: 64
+        y: 64
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -300,12 +300,12 @@ TextureImporter:
       name: JumpingEnemySheet_6
       rect:
         serializedVersion: 2
-        x: 67
-        y: 63
-        width: 26
-        height: 30
+        x: 96
+        y: 64
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -323,11 +323,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 31
+        y: 32
         width: 32
-        height: 24
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -344,19 +344,19 @@ TextureImporter:
       name: JumpingEnemySheet_8
       rect:
         serializedVersion: 2
-        x: 33
-        y: 31
-        width: 30
-        height: 26
+        x: 32
+        y: 32
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 1ee0f35df1ca19370800000000000000
+      spriteID: 138a8139a514c174ea7074b45e6eb198
       internalID: 8327626438706400993
       vertices: []
       indices: 
@@ -366,19 +366,19 @@ TextureImporter:
       name: JumpingEnemySheet_9
       rect:
         serializedVersion: 2
-        x: 66
-        y: 31
-        width: 28
-        height: 28
+        x: 64
+        y: 32
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 7c9f73b596246f4b0800000000000000
+      spriteID: 348ac51b2c9547047bf4ffe3de235610
       internalID: -5407061282342307385
       vertices: []
       indices: 
@@ -388,19 +388,19 @@ TextureImporter:
       name: JumpingEnemySheet_10
       rect:
         serializedVersion: 2
-        x: 2
+        x: 0
         y: 0
-        width: 28
-        height: 27
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c617a091a6354b3b0800000000000000
+      spriteID: c6ab91e2cc3d7ac4981f22880e69ed44
       internalID: -5497677529960779412
       vertices: []
       indices: 
@@ -410,19 +410,19 @@ TextureImporter:
       name: JumpingEnemySheet_11
       rect:
         serializedVersion: 2
-        x: 34
+        x: 32
         y: 0
-        width: 28
-        height: 27
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 3f0e18877cc2d1490800000000000000
+      spriteID: f3c179fef2ccc9b4dbc722ffe31c84a7
       internalID: -7774008146539716365
       vertices: []
       indices: 
@@ -432,19 +432,19 @@ TextureImporter:
       name: JumpingEnemySheet_12
       rect:
         serializedVersion: 2
-        x: 66
+        x: 64
         y: 0
-        width: 28
-        height: 27
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2b1b202fb4b69b3f0800000000000000
+      spriteID: 80125277c92796b4a99dd1ad466299c0
       internalID: -884557877874609742
       vertices: []
       indices: 
@@ -454,19 +454,19 @@ TextureImporter:
       name: JumpingEnemySheet_13
       rect:
         serializedVersion: 2
-        x: 98
+        x: 96
         y: 0
-        width: 28
-        height: 27
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 23544610c41360940800000000000000
+      spriteID: ff18f129939300949a16394e6cf281a8
       internalID: 5261947417139627314
       vertices: []
       indices: 
@@ -476,7 +476,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 04f1d96df12b6354ea16e91dced31037
     internalID: 0
     vertices: []
     indices: 
@@ -484,7 +484,9 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":32.0,"y":32.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       JumpingEnemySheet_0: 4500699329775056234
       JumpingEnemySheet_1: -3124387272136215498

@@ -90,11 +90,11 @@ public class Platform : MonoBehaviour
                 break;
 
             case PlatformEffect.ExtendHorizontal:
-                if (canBeExtended && !isExtended && !IsMoving) TryExtend();
+                if (canBeExtended && !isExtended) TryExtend();
                 break;
 
             case PlatformEffect.Move:
-                if (canBeMoved && !IsMoving && !isExtended)
+                if (canBeMoved && !IsMoving)
                 {
                     SetSprite(movingSprite);
                     StartMoving();

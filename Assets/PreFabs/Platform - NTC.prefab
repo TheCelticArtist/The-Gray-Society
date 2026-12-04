@@ -208,7 +208,6 @@ MonoBehaviour:
   activeSprite: {fileID: 21300000, guid: 182915f8c70d99d49aa58b7928fe38ed, type: 3}
   extendedSprite: {fileID: 0}
   extendMultiplier: 2
-  extendSide: 0
   extendDuration: 0.3
   extraBlockingLayers:
     serializedVersion: 2

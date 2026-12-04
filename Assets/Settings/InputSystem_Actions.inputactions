@@ -187,16 +187,6 @@
                     "priority": 0
                 },
                 {
-                    "name": "Weapon5",
-                    "type": "Button",
-                    "id": "77dd73ca-b0ae-4054-bd75-f1a1aa4b7f57",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false,
-                    "priority": 0
-                },
-                {
                     "name": "Pause",
                     "type": "Button",
                     "id": "d23a1fb1-2fbc-4ba9-b150-3f7aaecb5593",
@@ -464,7 +454,7 @@
                 {
                     "name": "",
                     "id": "daba33a1-ad0c-4742-a909-43ad1cdfbeb6",
-                    "path": "<Gamepad>/rightTrigger",
+                    "path": "<Gamepad>/buttonSouth",
                     "interactions": "",
                     "processors": "",
                     "groups": "Gamepad",
@@ -651,7 +641,7 @@
                 {
                     "name": "",
                     "id": "7b126864-e11f-4503-b3f4-93e1f1ed9714",
-                    "path": "<Gamepad>/buttonSouth",
+                    "path": "<Gamepad>/dpad/up",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -673,7 +663,7 @@
                 {
                     "name": "",
                     "id": "d7824e5f-ed97-4f9a-a43b-c7bb6d116a1c",
-                    "path": "<Gamepad>/buttonEast",
+                    "path": "<Gamepad>/dpad/left",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -695,7 +685,7 @@
                 {
                     "name": "",
                     "id": "a32d2764-a578-40b8-b03f-96042211ea57",
-                    "path": "<Gamepad>/buttonWest",
+                    "path": "<Gamepad>/dpad/down",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -717,7 +707,7 @@
                 {
                     "name": "",
                     "id": "8f5753a6-ac64-4669-935b-a4349c004c3c",
-                    "path": "<Gamepad>/buttonNorth",
+                    "path": "<Gamepad>/dpad/right",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -727,30 +717,8 @@
                 },
                 {
                     "name": "",
-                    "id": "965352f3-720e-49e0-ba94-71760d2cf3c6",
-                    "path": "<Keyboard>/5",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": ";Keyboard&Mouse",
-                    "action": "Weapon5",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "250ebba3-827d-43b9-b22d-9635b879ab4f",
-                    "path": "<Gamepad>/rightShoulder",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Weapon5",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
                     "id": "e4cdad40-3cd2-4ab7-8521-5edb89b15016",
-                    "path": "<Keyboard>/leftCtrl",
+                    "path": "<Keyboard>/leftShift",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -761,7 +729,7 @@
                 {
                     "name": "",
                     "id": "7989bdf2-d429-4b73-af56-b6478137d731",
-                    "path": "<Gamepad>/leftShoulder",
+                    "path": "<Gamepad>/rightShoulder",
                     "interactions": "",
                     "processors": "",
                     "groups": "",

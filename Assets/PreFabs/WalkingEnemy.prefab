@@ -135,13 +135,13 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.32, y: 0.32}
+    oldSize: {x: 0.45714286, y: 0.45714286}
     newSize: {x: 0.32, y: 0.32}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.33, y: 0.325}
+  m_Size: {x: 0.47, y: 0.46}
   m_EdgeRadius: 0
 --- !u!50 &2348302277264146079
 Rigidbody2D:
@@ -201,18 +201,19 @@ MonoBehaviour:
   aliveAnimation:
   - {fileID: -9118706651218479546, guid: 1d215b667a2f131469c83c67185e57fb, type: 3}
   - {fileID: -1562298454, guid: 1d215b667a2f131469c83c67185e57fb, type: 3}
+  - {fileID: -19312726, guid: 1d215b667a2f131469c83c67185e57fb, type: 3}
   deadAnimation:
   - {fileID: -19312726, guid: 1d215b667a2f131469c83c67185e57fb, type: 3}
-  frameRate: 8
+  frameRate: 4
   deathByWeapon:
   - weaponSlot: 1
-    deadSprite: {fileID: -19312726, guid: 1d215b667a2f131469c83c67185e57fb, type: 3}
-    deadAnimation: []
-  - weaponSlot: 2
     deadSprite: {fileID: 778493982, guid: 1d215b667a2f131469c83c67185e57fb, type: 3}
     deadAnimation: []
-  - weaponSlot: 3
+  - weaponSlot: 2
     deadSprite: {fileID: 234761012, guid: 1d215b667a2f131469c83c67185e57fb, type: 3}
+    deadAnimation: []
+  - weaponSlot: 3
+    deadSprite: {fileID: 296955227, guid: 1d215b667a2f131469c83c67185e57fb, type: 3}
     deadAnimation: []
   isDamaged: 0
 --- !u!114 &3971662256692850591

@@ -172,7 +172,7 @@ MonoBehaviour:
     action: 4
   weaponTutorials:
   - weaponSlot: 1
-    message: <color=yellow>Shoot</color> to <color=light-blue>Activate</color> platform
+    message: <color=yellow>Shoot</color> to <color=blue>Activate</color> platform
       or make enemy turn to Riot's faction
   - weaponSlot: 2
     message: <color=yellow>Shoot</color> to <color=red>Destroy</color> platform or
